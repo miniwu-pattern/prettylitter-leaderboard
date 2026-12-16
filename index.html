@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PrettyLitter Creator Leaderboard</title>
-<meta name="claude:search" content="A blue-and-teal creator leaderboard for PrettyLitter's TikTok Shop affiliate program. It ranks the top 50 creators by sales for the last 30 days and all time, with a top 10 list and top videos. A person can type a TikTok handle to see their sales and rank. Also known as a creator scoreboard or affiliate ranking page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -182,6 +181,10 @@ footer{background:#173a8a;border-top:4px solid #fbb4d9}
 .prx img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .prx figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:#173a8a;font-weight:800;font-size:.74rem;padding:5px 11px;border-radius:999px}
 @media(max-width:700px){.star{grid-template-columns:1fr}.prx{height:200px}}
+/* clickable things show the hand cursor */
+a[href],button,[role=button],summary,label[for],select,.row,.pdots i,.th2,.cb,.pa,.seg button,.btn{cursor:pointer}
+button:disabled,.btn:disabled{cursor:not-allowed}
+input[type=search],input[type=text]{cursor:text}
 
 </style>
 </head>
