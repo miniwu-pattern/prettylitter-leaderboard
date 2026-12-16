@@ -12,10 +12,13 @@ Static one-page site (GitHub Pages). `index.html` is generated; do not edit it b
 2. Settings > Pages > Deploy from a branch > `main` / root.
 3. Site: https://<your-github-name>.github.io/prettylitter-leaderboard/
 
-## Daily refresh
-A Claude scheduled task ("PrettyLitter Leaderboard daily refresh") pulls fresh data from the Euka connector, rewrites `data/data.json`, runs `build.py`, republishes the private Claude artifact, and, if this folder is a git clone with a remote, commits and pushes so GitHub Pages updates too.
-It runs while the Claude desktop app is open and the computer is awake.
+## Daily refresh (GitHub Actions, same method as the Head & Shoulders site)
+`.github/workflows/update.yml` runs every day at 13:00 UTC (you can also run it by hand: Actions tab > "Update leaderboard data" > Run workflow). It:
+1. runs `scripts/update_data.py`, which calls the Euka MCP endpoint with the secret `EUKA_MCP_TOKEN` and rewrites `data/data.json` (top 50 creators for 30 days and all time, top 30 videos, the four hero numbers) and, when the #1 creator changes, the star photo `img/av.webp`;
+2. runs `python build.py` to regenerate `index.html`;
+3. commits and pushes the changes, which makes GitHub Pages republish.
+
+One-time setup: repo Settings > Secrets and variables > Actions > New repository secret, name `EUKA_MCP_TOKEN`, value = your Euka MCP access token. Never put the token in a file.
 
 ## Not automated
 - The "Great video examples" cards are hand-picked (see `EX` in `src/app.js`).
-- The January star avatar is `img/av.jpg`. When the 30-day #1 creator changes, replace it with that creator's profile picture (Euka `creator.profileImageUrl`).

@@ -10,8 +10,10 @@ def rows(r): return '[' + ','.join(json.dumps(x, separators=(',', ':')) for x in
 css = open(P('src', 'base.css')).read() + open(P('src', 'extra.css')).read()
 body = open(P('src', 'body.html')).read()
 for n in ['bags', 'variety', 'bundle', 'briefimg', 'pr', 'av']:
-    b64 = base64.b64encode(open(P('img', n + '.jpg'), 'rb').read()).decode()
-    body = body.replace('{{IMG:%s}}' % n, 'data:image/jpeg;base64,' + b64)
+    # av may be a freshly downloaded .webp (written by scripts/update_data.py) or the original .jpg
+    ext, mime = ('webp', 'image/webp') if n == 'av' and os.path.exists(P('img', 'av.webp')) else ('jpg', 'image/jpeg')
+    b64 = base64.b64encode(open(P('img', n + '.' + ext), 'rb').read()).decode()
+    body = body.replace('{{IMG:%s}}' % n, 'data:%s;base64,%s' % (mime, b64))
 
 js = open(P('src', 'app.js')).read()
 js = (js.replace('/*ASOF*/', D['asof'])
