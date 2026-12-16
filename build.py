@@ -9,6 +9,8 @@ def rows(r): return '[' + ','.join(json.dumps(x, separators=(',', ':')) for x in
 
 css = open(P('src', 'base.css')).read() + open(P('src', 'extra.css')).read()
 body = open(P('src', 'body.html')).read()
+fav = 'data:image/png;base64,' + base64.b64encode(open(P('img', 'favicon.png'), 'rb').read()).decode()
+body = body.replace('{{IMG:favicon}}', fav)
 for n in ['bags', 'variety', 'bundle', 'briefimg', 'pr', 'av']:
     # av may be a freshly downloaded .webp (written by scripts/update_data.py) or the original .jpg
     ext, mime = ('webp', 'image/webp') if n == 'av' and os.path.exists(P('img', 'av.webp')) else ('jpg', 'image/jpeg')
@@ -29,6 +31,7 @@ js = (js.replace('/*ASOF*/', D['asof'])
 html = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
  '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
  '<title>PrettyLitter Creator Leaderboard</title>\n'
+ '<link rel="icon" type="image/png" href="' + fav + '">\n<link rel="apple-touch-icon" href="' + fav + '">\n'
  '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
  '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
  '<style>\n' + css + '\n</style>\n</head>\n' + body + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n')
